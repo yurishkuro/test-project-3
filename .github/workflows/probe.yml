@@ -1,0 +1,16 @@
+# A temporary probe that shows whether a minimal `pull_request_target`
+# workflow starts in this repository.
+
+name: probe
+
+on:
+  pull_request_target:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo started
