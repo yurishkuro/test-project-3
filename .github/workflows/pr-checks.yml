@@ -6,10 +6,11 @@ name: 'PR Checks'
 on:
   # `pull_request_target` runs without the approval that GitHub asks for on
   # the first pull request of a fork. No job checks out or runs the code of
-  # the pull request.
+  # the pull request. GitHub starts the event in a public repository only
+  # under an Actions policy that allows it, and the policy of this
+  # repository allows it for the workflow files whose names start with `pr-`.
   pull_request_target:
     types: [opened, reopened, synchronize, labeled, unlabeled]
-  workflow_dispatch:
 
 permissions: {}
 
@@ -35,8 +36,6 @@ jobs:
   # maintainer can add the label.
   check-label:
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
     steps:
       - name: Fail when the pull request has no changelog label
         env:
