@@ -35,6 +35,8 @@ jobs:
   # maintainer can add the label.
   check-label:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
     steps:
       - name: Fail when the pull request has no changelog label
         env:
