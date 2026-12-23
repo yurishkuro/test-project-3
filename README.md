@@ -1,3 +1,3 @@
 # test-project-3
 
-A sandbox for testing GitHub automation. It used to be test-project-2.
+used to be test-project-2 (edited by case 6)
